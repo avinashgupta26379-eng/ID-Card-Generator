@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ID Card Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>ID Card Generator</h1>
+    <p>Details bharo, card turant preview mein dikhega.</p>
+  </header>
+
+  <main class="layout">
+    <!-- FORM -->
+    <section class="panel">
+      <h2>Details</h2>
+
+      <label>Organization / School name
+        <input type="text" id="org" value="Sunrise Public School">
+      </label>
+
+      <label>Full name
+        <input type="text" id="name" value="Rahul Sharma">
+      </label>
+
+      <div class="row">
+        <label>Designation / Class
+          <input type="text" id="role" value="Class 10-B">
+        </label>
+        <label>ID number
+          <input type="text" id="idno" value="SPS-2026-014">
+        </label>
+      </div>
+
+      <div class="row">
+        <label>Date of birth
+          <input type="date" id="dob" value="2010-05-14">
+        </label>
+        <label>Blood group
+          <select id="blood">
+            <option>A+</option><option>A-</option>
+            <option selected>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option>
+            <option>O+</option><option>O-</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row">
+        <label>Phone
+          <input type="tel" id="phone" value="9876543210">
+        </label>
+        <label>Valid till
+          <input type="date" id="valid" value="2027-03-31">
+        </label>
+      </div>
+
+      <label>Address
+        <textarea id="address" rows="2">Hazratganj, Lucknow, Uttar Pradesh</textarea>
+      </label>
+
+      <div class="row">
+        <label>Photo
+          <input type="file" id="photo" accept="image/*">
+        </label>
+        <label>Card color
+          <input type="color" id="color" value="#1d4ed8">
+        </label>
+      </div>
+    </section>
+
+    <!-- PREVIEW -->
+    <section class="preview">
+      <div class="id-card" id="card">
+        <div class="card-head">
+          <span id="pOrg"></span>
+        </div>
+
+        <div class="card-body">
+          <div class="photo-box">
+            <div id="pPhoto" class="photo-img" hidden></div>
+            <span id="pPlaceholder">Photo</span>
+          </div>
+
+          <h2 id="pName"></h2>
+          <p class="role" id="pRole"></p>
+
+          <dl>
+            <div><dt>ID No</dt><dd id="pId"></dd></div>
+            <div><dt>DOB</dt><dd id="pDob"></dd></div>
+            <div><dt>Blood</dt><dd id="pBlood"></dd></div>
+            <div><dt>Phone</dt><dd id="pPhone"></dd></div>
+            <div><dt>Valid till</dt><dd id="pValid"></dd></div>
+          </dl>
+
+          <p class="address" id="pAddress"></p>
+        </div>
+
+        <div class="card-foot"></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="download">Download PNG</button>
+        <button class="btn secondary" id="print">Print</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
